@@ -2,16 +2,6 @@
 #include <stdlib.h>
 #include <string.h>
 
-
-void refcount_inc(snek_object_t *object){
-  if(object == NULL){
-    return;
-  }
-
-  object->refcount++;
-}
-
-
 snek_object_t *_new_snek_object(void){
   snek_object_t *object = calloc(1, sizeof(snek_object_t));
   if(object == NULL){
@@ -21,6 +11,40 @@ snek_object_t *_new_snek_object(void){
   object->refcount = 1;
   return object;
 }
+
+void refcount_inc(snek_object_t *object){
+  if(object == NULL){
+    return;
+  }
+
+  object->refcount++;
+}
+
+void refcount_free(snek_object_t *object){
+  if(object->kind == INTEGER || object->kind == FLOAT){
+    free(object);
+  }else if(object->kind == STRING){
+    free(object->data.v_string);
+    free(object);
+  }
+  else{
+    return;
+  }
+}
+
+
+void refcount_dec(snek_object_t *object){
+  if(object == NULL){
+    return;
+  }
+
+  object->refcount--;
+
+  if(object->refcount == 0){
+    refcount_free(object);
+  }
+}
+
 
 snek_object_t *new_snek_integer(int value){
   snek_object_t *object = malloc(sizeof(snek_object_t));

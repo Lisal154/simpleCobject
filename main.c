@@ -3,13 +3,13 @@
 #include <stdbool.h>
 
 int main(){
-  snek_object_t *new_object = _new_snek_object();
-  printf("%d\n", new_object->refcount);
+ // snek_object_t *new_object = _new_snek_object();
+  snek_object_t *int_object = new_snek_integer(10);
+  printf("%d\n", int_object->refcount);
   
-  refcount_inc(new_object);
+  refcount_inc(int_object);
 
-  printf("%d\n", new_object->refcount);
-
+  printf("%d\n", int_object->refcount);
  /* snek_object_t *int_object = new_snek_integer(10);
   snek_object_t *int_object2 = new_snek_integer(20);
   snek_object_t *float_object = new_snek_float(2.3);
