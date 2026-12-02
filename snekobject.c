@@ -3,6 +3,16 @@
 #include <string.h>
 
 
+snek_object_t *_new_snek_object(void){
+  snek_object_t *object = calloc(1, sizeof(snek_object_t));
+  if(object == NULL){
+    return NULL;
+  }
+
+  object->refcount = 1;
+  return object;
+}
+
 snek_object_t *new_snek_integer(int value){
   snek_object_t *object = malloc(sizeof(snek_object_t));
   if(object == NULL){

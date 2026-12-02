@@ -32,9 +32,11 @@ typedef union ObjectData{
 typedef struct Object{
   snek_object_kind_t kind;
   snek_object_data_t data;
+  int refcount;
 } snek_object_t;
 
 
+snek_object_t *_new_snek_object(void);
 snek_object_t *new_snek_integer(int value);
 snek_object_t *new_snek_float(float value);
 snek_object_t *new_snek_string(char *value);
