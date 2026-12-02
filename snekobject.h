@@ -37,6 +37,9 @@ typedef struct Object{
 
 
 snek_object_t *_new_snek_object(void);
+void refcount_inc(snek_object_t *object);
+
+
 snek_object_t *new_snek_integer(int value);
 snek_object_t *new_snek_float(float value);
 snek_object_t *new_snek_string(char *value);

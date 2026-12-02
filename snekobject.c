@@ -3,6 +3,15 @@
 #include <string.h>
 
 
+void refcount_inc(snek_object_t *object){
+  if(object == NULL){
+    return;
+  }
+
+  object->refcount++;
+}
+
+
 snek_object_t *_new_snek_object(void){
   snek_object_t *object = calloc(1, sizeof(snek_object_t));
   if(object == NULL){

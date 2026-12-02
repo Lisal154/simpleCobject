@@ -3,7 +3,14 @@
 #include <stdbool.h>
 
 int main(){
-  snek_object_t *int_object = new_snek_integer(10);
+  snek_object_t *new_object = _new_snek_object();
+  printf("%d\n", new_object->refcount);
+  
+  refcount_inc(new_object);
+
+  printf("%d\n", new_object->refcount);
+
+ /* snek_object_t *int_object = new_snek_integer(10);
   snek_object_t *int_object2 = new_snek_integer(20);
   snek_object_t *float_object = new_snek_float(2.3);
   snek_object_t *float_object2 = new_snek_float(1.1);
@@ -34,5 +41,5 @@ int main(){
   
 
 
- printf("%d, %.2lf, %s\n", snek_add(vector_object, vector_object2)->data.v_vector3.x->data.v_int, snek_add(vector_object, vector_object2)->data.v_vector3.y->data.v_float, snek_add(vector_object, vector_object2)->data.v_vector3.z->data.v_string);
+ printf("%d, %.2lf, %s\n", snek_add(vector_object, vector_object2)->data.v_vector3.x->data.v_int, snek_add(vector_object, vector_object2)->data.v_vector3.y->data.v_float, snek_add(vector_object, vector_object2)->data.v_vector3.z->data.v_string); */
 }
